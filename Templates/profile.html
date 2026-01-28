@@ -1,0 +1,429 @@
+<!doctype html>
+<html>
+  <head>
+    <title>SecureCodeLens - Profile</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #020617);
+        font-family: "Inter", sans-serif;
+        color: #e5e7eb;
+      }
+
+      .navbar {
+        background: rgba(2, 6, 23, 0.8);
+        border-bottom: 1px solid #1e293b;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar h1 {
+        font-size: 1.5rem;
+        color: #e5e7eb;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: #e5e7eb;
+      }
+
+      .nav-links .logout {
+        background: #ef4444;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+      }
+
+      .nav-links .logout:hover {
+        background: #dc2626;
+        color: white;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 32px;
+        color: #e5e7eb;
+      }
+
+      .profile-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      .tab-button {
+        padding: 12px 24px;
+        background: transparent;
+        border: none;
+        color: #9ca3af;
+        cursor: pointer;
+        font-size: 1rem;
+        border-bottom: 3px solid transparent;
+        transition: all 0.3s ease;
+        font-weight: 500;
+      }
+
+      .tab-button.active {
+        color: #38bdf8;
+        border-bottom-color: #38bdf8;
+      }
+
+      .tab-button:hover {
+        color: #e5e7eb;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .card {
+        background: #020617;
+        border: 1px solid #1e293b;
+        border-radius: 12px;
+        padding: 32px;
+        margin-bottom: 24px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        display: block;
+        color: #cbd5f5;
+        font-size: 0.95rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #1e293b;
+        background: #020617;
+        color: #e5e7eb;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.25s ease;
+        font-family: "Inter", sans-serif;
+      }
+
+      input[type="text"]:focus,
+      input[type="email"]:focus,
+      input[type="password"]:focus {
+        border-color: #38bdf8;
+      }
+
+      input[readonly] {
+        background: #111827;
+        cursor: not-allowed;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      button {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-family: "Inter", sans-serif;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #2563eb, #1e40af);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: #38bdf8;
+        border: 1px solid #38bdf8;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(56, 189, 248, 0.1);
+      }
+
+      .messages {
+        margin-bottom: 24px;
+      }
+
+      .alert {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        border-left: 4px solid;
+      }
+
+      .alert-success {
+        background-color: #d1fae5;
+        border-left-color: #10b981;
+        color: #065f46;
+      }
+
+      .alert-error {
+        background-color: #fee2e2;
+        border-left-color: #ef4444;
+        color: #7f1d1d;
+      }
+
+      ul.errorlist {
+        list-style: none;
+        color: #fca5a5;
+        font-size: 0.85rem;
+        margin-top: 4px;
+      }
+
+      .errorlist li {
+        margin: 4px 0;
+      }
+
+      .info-section {
+        background: rgba(56, 189, 248, 0.1);
+        border-left: 4px solid #38bdf8;
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        font-size: 0.9rem;
+        color: #cbd5f5;
+      }
+
+      .two-column {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .two-column {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .page-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <h1>SecureCodeLens</h1>
+      <div class="nav-links">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'scan' %}">Scan Code</a>
+        <a href="{% url 'profile' %}">Profile</a>
+        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+          {% csrf_token %}
+          <button type="submit" class="logout">Logout</button>
+        </form>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2 class="page-title">My Profile</h2>
+
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="profile-tabs">
+        <button class="tab-button active" onclick="switchTab('profile')">Profile Settings</button>
+        <button class="tab-button" onclick="switchTab('password')">Change Password</button>
+      </div>
+
+      <!-- Profile Tab -->
+      <div id="profile" class="tab-content active">
+        <div class="card">
+          <form method="post" action="{% url 'profile' %}">
+            {% csrf_token %}
+
+            <div class="info-section">
+              👤 Update your personal information below
+            </div>
+
+            <div class="two-column">
+              <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" value="{{ form.instance.username }}" readonly />
+                <small style="color: #6b7280; margin-top: 4px; display: block;">Username cannot be changed</small>
+              </div>
+
+              <div class="form-group">
+                <label for="id_email">Email Address *</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                  <ul class="errorlist">
+                    {% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}
+                  </ul>
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="two-column">
+              <div class="form-group">
+                <label for="id_first_name">First Name</label>
+                {{ form.first_name }}
+              </div>
+
+              <div class="form-group">
+                <label for="id_last_name">Last Name</label>
+                {{ form.last_name }}
+              </div>
+            </div>
+
+            {% if form.non_field_errors %}
+              <div style="margin-bottom: 20px;">
+                {% for error in form.non_field_errors %}
+                  <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="button-group">
+              <button type="submit" class="btn-primary">Save Changes</button>
+              <a href="{% url 'dashboard' %}" class="btn-secondary" style="padding: 12px 24px; text-decoration: none; display: inline-block;">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Password Tab -->
+      <div id="password" class="tab-content">
+        <div class="card">
+          <form method="post" action="{% url 'change_password' %}">
+            {% csrf_token %}
+
+            <div class="info-section">
+              🔒 Keep your account secure by using a strong password
+            </div>
+
+            <div class="form-group">
+              <label for="id_current_password">Current Password *</label>
+              <input type="password" name="current_password" id="id_current_password" placeholder="Enter your current password" required />
+              {% if password_form.current_password.errors %}
+                <ul class="errorlist">
+                  {% for error in password_form.current_password.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="id_new_password">New Password *</label>
+              <input type="password" name="new_password" id="id_new_password" placeholder="Enter your new password" required />
+              {% if password_form.new_password.errors %}
+                <ul class="errorlist">
+                  {% for error in password_form.new_password.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+
+            <div class="form-group">
+              <label for="id_confirm_password">Confirm New Password *</label>
+              <input type="password" name="confirm_password" id="id_confirm_password" placeholder="Confirm your new password" required />
+              {% if password_form.confirm_password.errors %}
+                <ul class="errorlist">
+                  {% for error in password_form.confirm_password.errors %}<li>{{ error }}</li>{% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+
+            {% if password_form.non_field_errors %}
+              <div style="margin-bottom: 20px;">
+                {% for error in password_form.non_field_errors %}
+                  <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="button-group">
+              <button type="submit" class="btn-primary">Update Password</button>
+              <a href="{% url 'dashboard' %}" class="btn-secondary" style="padding: 12px 24px; text-decoration: none; display: inline-block;">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function switchTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-button');
+        buttons.forEach(button => button.classList.remove('active'));
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+
+        // Add active class to clicked button
+        event.target.classList.add('active');
+      }
+    </script>
+  </body>
+</html>

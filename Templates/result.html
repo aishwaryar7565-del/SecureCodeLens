@@ -1,0 +1,507 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>SecureCodeLens - Scan Result</title>
+
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      font-family: "Inter", sans-serif;
+      color: #e5e7eb;
+    }
+
+    .navbar {
+      background: rgba(2, 6, 23, 0.8);
+      border-bottom: 1px solid #1e293b;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar h1 {
+      font-size: 1.5rem;
+      color: #e5e7eb;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #9ca3af;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #e5e7eb;
+    }
+
+    .nav-links .logout {
+      background: #ef4444;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+    }
+
+    .nav-links .logout:hover {
+      background: #dc2626;
+      color: white;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #e5e7eb;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 32px;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: "Inter", sans-serif;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #dc2626;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .card {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .summary-card.critical {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: #ef4444;
+    }
+
+    .summary-card.high {
+      background: rgba(249, 115, 22, 0.1);
+      border-color: #f97316;
+    }
+
+    .summary-card.medium {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: #f59e0b;
+    }
+
+    .summary-card.low {
+      background: rgba(56, 189, 248, 0.1);
+      border-color: #38bdf8;
+    }
+
+    .summary-card.info {
+      background: rgba(156, 163, 175, 0.1);
+      border-color: #9ca3af;
+    }
+
+    .summary-card-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e5e7eb;
+    }
+
+    .summary-card-label {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .vulnerability-list {
+      margin-top: 20px;
+    }
+
+    .vulnerability-item {
+      background: rgba(30, 41, 59, 0.5);
+      border-left: 4px solid;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .vulnerability-item.critical {
+      border-left-color: #ef4444;
+    }
+
+    .vulnerability-item.high {
+      border-left-color: #f97316;
+    }
+
+    .vulnerability-item.medium {
+      border-left-color: #f59e0b;
+    }
+
+    .vulnerability-item.low {
+      border-left-color: #38bdf8;
+    }
+
+    .vulnerability-item.info {
+      border-left-color: #9ca3af;
+    }
+
+    .vuln-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 12px;
+    }
+
+    .vuln-name {
+      font-weight: 600;
+      color: #e5e7eb;
+      font-size: 1rem;
+    }
+
+    .vuln-severity {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .vuln-severity.critical {
+      background: #ef4444;
+      color: white;
+    }
+
+    .vuln-severity.high {
+      background: #f97316;
+      color: white;
+    }
+
+    .vuln-severity.medium {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .vuln-severity.low {
+      background: #38bdf8;
+      color: white;
+    }
+
+    .vuln-severity.info {
+      background: #9ca3af;
+      color: white;
+    }
+
+    .vuln-detail {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+
+    .vuln-detail strong {
+      color: #cbd5f5;
+    }
+
+    .summary-box {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #cbd5f5;
+      white-space: pre-wrap;
+      font-family: inherit;
+      overflow-x: auto;
+    }
+
+    /* Markdown code block styles */
+    .summary-box pre {
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    .summary-box code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #38bdf8;
+      margin-bottom: 16px;
+      margin-top: 24px;
+    }
+
+    .no-vulns {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 2px solid #10b981;
+      border-radius: 8px;
+      color: #a7f3d0;
+    }
+
+    .no-vulns-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px 15px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      button,
+      .btn {
+        width: 100%;
+      }
+
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .vuln-header {
+        flex-direction: column;
+      }
+
+      .vuln-severity {
+        margin-top: 8px;
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar">
+    <h1>SecureCodeLens</h1>
+    <div class="nav-links">
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'scan' %}">Scan Code</a>
+      <a href="{% url 'profile' %}">Profile</a>
+      <form method="POST" action="{% url 'logout' %}" style="display: inline;">
+        {% csrf_token %}
+        <button type="submit" class="logout">Logout</button>
+      </form>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Scan Results</h1>
+    <p class="subtitle">{{ scan.get_language_display }} code scanned on {{ scan.scanned_at|date:"Y-m-d H:i" }}</p>
+
+    <div class="button-group">
+      <a href="{% url 'scan' %}" class="btn btn-primary">New Scan</a>
+      {% if has_report %}
+      <a href="{% url 'download_report' scan.id %}" class="btn btn-secondary">📥 Download PDF Report</a>
+      {% else %}
+      <button class="btn btn-secondary" disabled>📥 PDF Report Unavailable</button>
+      {% endif %}
+      <a href="{% url 'delete_scan' scan.id %}" class="btn btn-danger"
+        onclick="return confirm('Are you sure you want to delete this scan?');">🗑️ Delete Scan</a>
+      <a href="{% url 'dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+    </div>
+
+    {% if scan.used_fallback %}
+    <div
+      style="background: rgba(245, 158, 11, 0.1); border: 1px solid #f59e0b; border-radius: 8px; padding: 12px 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px;">
+      <span style="font-size: 1.2rem;">⚠️</span>
+      <div>
+        <strong style="color: #fbbf24; font-size: 0.95rem;">AI Analysis Unavailable</strong>
+        <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 2px;">The Gemini AI service is currently unreachable
+          or not configured. Analysis was performed using our rule-based fallback scanner.</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <h2 class="section-title">Vulnerability Summary</h2>
+
+      <div class="summary-grid">
+        <div class="summary-card critical">
+          <div class="summary-card-value">{{ scan.critical_count }}</div>
+          <div class="summary-card-label">Critical</div>
+        </div>
+        <div class="summary-card high">
+          <div class="summary-card-value">{{ scan.high_count }}</div>
+          <div class="summary-card-label">High</div>
+        </div>
+        <div class="summary-card medium">
+          <div class="summary-card-value">{{ scan.medium_count }}</div>
+          <div class="summary-card-label">Medium</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-card-value">{{ vulnerabilities|length }}</div>
+          <div class="summary-card-label">Total</div>
+        </div>
+      </div>
+
+      {% if vulnerabilities %}
+      <h2 class="section-title">Detailed Findings</h2>
+      <div class="vulnerability-list">
+        {% for vuln in vulnerabilities %}
+        <div class="vulnerability-item {{ vuln.severity|lower }}">
+          <div class="vuln-header">
+            <div class="vuln-name">{{ vuln.name }}</div>
+            <div class="vuln-severity {{ vuln.severity|lower }}">{{ vuln.severity }}</div>
+          </div>
+          <div class="vuln-detail"><strong>Line:</strong> {{ vuln.line }}</div>
+          <div class="vuln-detail"><strong>Description:</strong> {{ vuln.description }}</div>
+          <div class="vuln-detail"><strong>Recommendation:</strong> {{ vuln.recommendation }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="no-vulns">
+        <div class="no-vulns-icon">✓</div>
+        <strong>No Vulnerabilities Found</strong><br>
+        <span style="font-size: 0.9rem;">Your code passed the security analysis with no issues detected.</span>
+      </div>
+      {% endif %}
+
+      {% if scan.vulnerability_summary %}
+      <h2 class="section-title">
+        {% if scan.used_fallback %}Static Analysis Summary{% else %}AI Security Analysis (Gemini){% endif %}
+      </h2>
+      <div class="summary-box">
+        {{ summary_md|safe }}
+      </div>
+      {% endif %}
+
+      {% if scan.secure_code %}
+      <h2 class="section-title">Secure Code (Refactored)</h2>
+      {% if full_ai_response_md %}
+      <div class="summary-box" style="background: rgba(16, 185, 129, 0.05); border: 1px solid #10b981;">
+        {{ full_ai_response_md|safe }}
+      </div>
+      <p style="color: #9ca3af; font-size: 0.85rem; margin-top: 12px; font-style: italic;">ℹ️ This is an AI-generated
+        suggestion. Please review it carefully before using in production.</p>
+      {% else %}
+      <div
+        style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-radius: 8px; padding: 16px; margin-top: 16px;">
+        <p style="color: #fecaca;">❌ AI did not provide a secure code fix for this scan. Please review the
+          recommendations in the "Detailed Findings" section above.</p>
+      </div>
+      {% endif %}
+      {% elif vulnerabilities %}
+      <div
+        style="background: rgba(249, 115, 22, 0.1); border: 1px solid #f97316; border-radius: 8px; padding: 16px; margin-top: 16px;">
+        <p style="color: #fed7aa;">⚠️ Secure code generation is unavailable. Please review the recommendations above to
+          fix the vulnerabilities.</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</body>
+
+</html>
